@@ -1,0 +1,140 @@
+.navtitle.section,.docbar,.filetools,.librow,.enter,.libicon,.manager footer,.secondary,
+.name-input,.remove-warning,.uploadrow,.drop { display:flex; align-items:center; gap:10px }
+.navtitle.section { justify-content:space-between; padding:16px 0 0 6px; margin-bottom:5px }
+.navtitle .icon { width:28px; height:28px }
+.library.chosen { font-weight:600; color:var(--text) }
+.library.chosen svg,.icon:hover:not(:disabled) { color:var(--blue) }
+.danger,.icon.danger-hover:hover:not(:disabled) { color:var(--red) }
+.icon.danger-hover:hover:not(:disabled) { background:var(--rose) }
+.docbar .filter { width:min(220px,23vw) }
+.folder, .folder span { min-width:0 }
+.folder span { white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+.folder + .minor { white-space:nowrap }
+.librow { border-top:1px solid var(--rule); gap:5px; padding:0 var(--pad) }
+.librow:hover { background:var(--tint) }
+.enter { flex:1; text-align:left; padding:19px 0; gap:14px; min-width:0; overflow-wrap:anywhere }
+.enter strong { font-size:15px }
+.enter small { display:block; margin-top:2px }
+.enter:hover strong { color:var(--blue) }
+.libicon { color:var(--blue); background:var(--hero); justify-content:center; width:42px; height:42px; border-radius:12px; flex:none }
+.description { display:block; font-size:13px; margin-top:6px; color:var(--label); white-space:pre-wrap }
+.editable .docrow { grid-template-columns:minmax(0,1fr) 110px 72px 62px 150px 136px }
+.openfile { display:grid; grid-template-columns:subgrid; grid-column:1/-2; align-items:center; text-align:left; align-self:stretch; min-width:0; outline-offset:-3px }
+.openfile:hover .filename { color:var(--blue) }
+.filetools { justify-content:flex-end; gap:0 }
+.toolslabel { text-align:right; padding-right:10px }
+.manager { width:min(472px,94%); padding-bottom:20px }
+.manager form label { display:block; margin-top:19px; font-weight:500; font-size:13px }
+.manager input[type=text],.manager textarea,.name-input {
+  display:block; border:1px solid var(--line); border-radius:9px; margin-top:8px; padding:10px 12px; width:100%;
+  background:var(--bg); color:var(--text); font:inherit; font-weight:400; font-size:14px;
+}
+.manager .name-input { display:flex; padding:0; overflow:hidden }
+.manager .name-input input[type=text] { border:0; margin:0 }
+.name-input span { color:var(--muted); margin-right:12px }
+.manager textarea { resize:vertical; min-height:85px; max-height:220px }
+.name-input:focus-within,.manager label>input[type=text]:focus,.manager textarea:focus {
+  border-color:var(--blue); box-shadow:0 0 0 3px var(--active); outline:0
+}
+.manager footer { margin-top:24px; justify-content:flex-end }
+.manager footer button { min-width:78px }
+.secondary { height:38px; padding-inline:14px; border:1px solid var(--line); border-radius:9px; justify-content:center; color:var(--label); font-weight:500 }
+.secondary:hover { background:var(--tint) }
+.destructive { background:#cb3d40 }
+.remove-warning { align-items:flex-start; margin-top:20px; gap:12px }
+.remove-warning svg { color:var(--red) }
+.remove-warning p { margin-top:6px; color:var(--label); line-height:1.7 }
+.destination { margin:18px 0 12px; color:var(--muted); font-size:13px }
+.destination strong { color:var(--text) }
+.drop { flex-direction:column; width:100%; padding:23px 10px; border-radius:13px; border:1px dashed color-mix(in srgb,var(--blue) 55%,transparent); color:var(--blue); background:var(--hero); gap:4px }
+.drop>* { pointer-events:none }
+.drop svg { margin-bottom:6px }
+.drop:hover,.drop.dragging { background:var(--active); border-color:var(--blue) }
+.note { color:var(--label); font-size:13px; margin-top:14px; background:var(--tint); padding:12px; border-radius:8px }
+.uploads { max-height:30dvh; overflow-y:auto; margin-top:10px }
+.uploadrow { padding:10px 0; border-bottom:1px solid var(--rule); font-size:13px }
+.uploadrow>svg { color:var(--blue) }
+.uploadrow div { flex:1; min-width:0 }
+.uploadrow small { display:block; font-size:12px }
+.uploadrow .danger { margin-left:8px }
+@media(max-width:1140px) {
+  .editable .docrow { grid-template-columns:minmax(0,1fr) 96px 63px 135px 136px }
+  .editable .columns>*:nth-child(4),.openfile>*:nth-child(4) { display:none }
+}
+@media(max-width:990px) and (min-width:801px),(max-width:763px) {
+  .editable .docrow { grid-template-columns:minmax(0,1fr) 96px 63px 136px }
+  .editable .columns>*:nth-child(5),.openfile time { display:none }
+}
+@media(max-width:620px) {
+  .docbar { width:100%; gap:8px }
+  .docbar .filter { flex:1; min-width:0; height:40px }
+  .docbar button { height:40px }
+  .librow { gap:0; padding-inline:12px }
+  .enter { gap:9px }
+  .libicon { width:32px; height:32px; border-radius:8px }
+  .editable .docrow { grid-template-columns:minmax(0,1fr) 136px; padding-inline:12px; gap:5px }
+  .editable .columns>*:nth-child(2),.editable .columns>*:nth-child(3),.openfile>*:nth-child(3) { display:none }
+  .openfile { grid-template-columns:minmax(0,1fr); padding:10px 0; row-gap:4px }
+  .openfile .filename { font-size:14px }
+  .openfile .file { background:transparent; width:auto; height:auto }
+  .openfile .filename span:nth-child(2) { white-space:normal; overflow-wrap:anywhere }
+  .openfile .badge { padding:0; background:transparent; margin-left:26px }
+  .manager input[type=text],.manager textarea { font-size:16px }
+}
+
+/* Directory navigation and inline drop targets */
+.folder-tree { margin: 0 0 9px }
+.branch,.tree-link,.twisty,.folder-row,.folder-enter,.crumbs,.moved,.destinations button {
+  display:flex; align-items:center;
+}
+.branch { min-height:34px; border-radius:7px; color:var(--label); padding-right:8px }
+.branch:hover { background:var(--rule) }
+.branch.selected { background:var(--active); color:var(--blue) }
+.twisty { flex:none; width:21px; height:31px; justify-content:center; color:var(--muted) }
+.tree-link { min-width:0; flex:1; text-align:left; gap:8px; align-self:stretch; font-size:13px }
+.tree-link span,.root-folder,.file-path { white-space:nowrap; text-overflow:ellipsis; overflow:hidden; min-width:0 }
+.tree-link svg { color:var(--blue) }
+.root-folder { text-align:left; border-radius:5px }
+.folder-row { padding-inline:var(--pad); gap:10px }
+.folder-enter { flex:1; min-width:0; gap:14px; align-self:stretch; text-align:left }
+.folder-enter small { flex:none; font-size:12px }
+.folder-icon { background:transparent; color:var(--blue) }
+.folder-icon svg { fill:var(--active); stroke-width:1.6 }
+.folder-enter:hover .filename,.root-folder:hover { color:var(--blue) }
+.crumbs { flex-wrap:wrap; padding:0 calc(var(--pad) - 6px) 13px; gap:3px; color:var(--muted); font-size:13px }
+.crumbs button { border-radius:6px; padding:5px 7px; text-align:left; overflow-wrap:anywhere }
+.crumbs button:hover { background:var(--hero); color:var(--blue) }
+.crumbs button[aria-current] { color:var(--text); font-weight:600 }
+.openfile[draggable=true] .filename { cursor:grab }
+.dragging-file { opacity:.5 }
+.drop-active,.row.drop-active,.branch.drop-active,.navlink.drop-active {
+  background:var(--active); color:var(--blue); outline:2px solid var(--blue); outline-offset:-2px;
+}
+.moved { color:var(--green); background:var(--mint); gap:8px; padding:10px 14px; border-radius:10px; font-size:13px; margin:0 0 14px; overflow-wrap:anywhere }
+.file-path { display:block; color:var(--muted); font-weight:400 }
+dialog .file-path { margin-top:12px }
+.destinations { max-height:40dvh; overflow:auto; border-radius:10px; border:1px solid var(--line); margin-bottom:9px; padding:6px }
+.destinations button { min-height:38px; text-align:left; width:100%; gap:9px; padding:6px 12px; border-radius:7px; overflow-wrap:anywhere }
+.destinations button:hover { background:var(--tint) }
+.destinations button[aria-pressed=true] { background:var(--active); color:var(--blue); font-weight:600 }
+@media(max-width:970px) and (min-width:801px),(max-width:745px) {
+ .docbar .filter { width:168px }
+ .pagehead:has(.docbar) { flex-wrap:wrap }
+ .docbar { width:100% }
+ .docbar .filter { flex:1; min-width:0 }
+}
+@media(max-width:620px) {
+ .folder-row { padding-inline:12px; gap:5px }
+ .folder-enter { gap:6px; font-size:13px }
+ .folder-enter .file { width:20px }
+ .docbar { flex-wrap:wrap }
+ .docbar .filter { flex:1 0 100% }
+ .docbar button { flex:1; font-size:13px; white-space:nowrap; padding-inline:7px; gap:5px }
+ .folder + .minor { font-size:12px }
+ .openfile .filename span:nth-child(2) { line-height:1.45 }
+}
+@media(max-width:420px) {
+ .folder + .minor { display:none }
+ .editable .docrow { grid-template-columns:minmax(0,1fr) 124px }
+ .filetools .icon { width:31px }
+}

@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Shiorium · 知识空间</title>
+    <link rel="stylesheet" href="/workspace.css" />
+    <script type="module" src="/workspace.js"></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="indigo" x1="0" y1="0" x2="0.8" y2="1">
+          <stop stop-color="#9389ff" />
+          <stop offset="1" stop-color="#5448db" />
+        </linearGradient>
+        <symbol id="logo" viewBox="0 0 36 36">
+          <rect width="36" height="36" rx="10" fill="url(#indigo)" />
+          <path
+            d="M6.8 10.3Q12.2 10 16.9 13.8V29Q12 25.4 6.8 25.5Z"
+            fill="#e3e2ff"
+          />
+          <path d="M19.2 13.8Q23 10 29 10.3V25.5Q23 25 19.2 29Z" fill="white" />
+          <path d="M13 6.5Q18 6 21.7 8.7L18 11.6Z" fill="white" />
+        </symbol>
+        <symbol id="folder" viewBox="0 0 172 122">
+          <path
+            d="M2 75H22M147 88H170M14 83h9M139 98h19"
+            stroke="#cbd1ed"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <ellipse cx="85" cy="111" rx="65" ry="5" fill="#eaebfa" />
+          <path
+            d="M25 41q0-6 7-6h32l11 10h62q7 0 7 7v51q0 6-7 6H32q-7 0-7-6Z"
+            fill="#9189eb"
+          />
+          <g transform="rotate(10 95 60)">
+            <rect
+              x="66"
+              y="21"
+              width="65"
+              height="72"
+              rx="5"
+              fill="#e4e7fd"
+              stroke="#b9bdee"
+            />
+          </g>
+          <g transform="rotate(-7 84 56)">
+            <rect
+              x="49"
+              y="16"
+              width="69"
+              height="76"
+              rx="5"
+              fill="white"
+              stroke="#c3c6e8"
+            />
+            <path
+              d="M63 32h19M63 41h41M63 49h32"
+              fill="none"
+              stroke="#cbcfee"
+              stroke-linecap="round"
+              stroke-width="4"
+            />
+          </g>
+          <path
+            d="M32 109q-6 0-7-6L17 65q-1-7 6-7h48l8 6h66q7 0 6 7l-7 32q-1 6-7 6Z"
+            fill="url(#paper)"
+            stroke="#a5a4ef"
+          />
+          <path
+            d="M84 76v18m-7-11 7-7 7 7"
+            stroke="white"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="3"
+          />
+          <path d="m143 9 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z" fill="#f2c27b" />
+          <path d="m25 8 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#a9b1ed" />
+        </symbol>
+        <linearGradient id="paper" x1="0" y1="0" x2="0.35" y2="1">
+          <stop stop-color="#dddeff" />
+          <stop offset="1" stop-color="#aba7f9" />
+        </linearGradient>
+      </defs>
+    </svg>
+    <p id="status" role="status"></p>
+    <section id="login">
+      <div class="login-box">
+        <div class="brand">
+          <svg><use href="#logo" /></svg>Shiorium
+        </div>
+        <h1>登录知识空间</h1>
+        <button class="primary" id="signin" hidden>使用 Logto 登录</button>
+        <form id="local" hidden>
+          <label
+            >本机登录凭据<input
+              required
+              type="password"
+              placeholder="粘贴短期令牌"
+              id="token"
+              autocomplete="off"
+          /></label>
+          <button class="primary">
+            进入工作区<span data-icon="forward"></span>
+          </button>
+          <details>
+            <summary>如何获取令牌？</summary>
+            <p>在项目目录中运行以下命令。令牌有效期为 15 分钟。</p>
+            <button type="button" id="copy" title="复制命令">
+              <code>bash scripts/personal-local.sh token</code
+              ><span data-icon="copy"></span>
+            </button>
+          </details>
+        </form>
+      </div>
+    </section>
+    <main id="app" hidden>
+      <aside>
+        <div class="brand">
+          <svg><use href="#logo" /></svg>Shiorium<button
+            class="icon-btn"
+            id="collapse"
+            data-icon="panel"
+            title="收起侧栏"
+          ></button>
+        </div>
+        <button class="side" data-icon="stack" id="everything">全部资料</button>
+        <button class="side" data-icon="tag" id="topics">标签目录</button>
+        <button class="side" data-icon="inbox" id="inbox">
+          审核与冲突<small id="attention"></small>
+        </button>
+        <button class="side" data-icon="trash" id="trash">回收站</button>
+        <div class="group">
+          <span>知识库</span
+          ><button id="newkb" data-icon="plus" title="新建知识库">
+            新建库
+          </button>
+        </div>
+        <div id="libraries"></div>
+        <button class="side" data-icon="settings" id="system">系统设置</button>
+        <div class="profile">
+          <span class="avatar" data-icon="user"></span>
+          <div>个人空间<small id="identity">个人版</small></div>
+          <button
+            id="logout"
+            class="icon-btn"
+            title="退出登录"
+            data-icon="exit"
+          ></button>
+        </div>
+      </aside>
+      <div id="scrim" hidden></div>
+      <section class="workspace">
+        <header>
+          <button
+            id="menu"
+            class="icon-btn"
+            data-icon="panel"
+            title="展开侧栏"
+          ></button>
+          <span class="root" data-icon="home">个人空间</span
+          ><span class="chev" data-icon="right"></span>
+          <button id="crumb"></button
+          ><span class="chev file-crumb" data-icon="right"></span
+          ><span id="current" class="file-crumb"></span>
+          <div class="spacer"></div>
+          <div id="find">
+            <span data-icon="search"></span
+            ><input
+              type="search"
+              id="query"
+              placeholder="搜索标题、正文或标签"
+              aria-label="搜索资料"
+            /><kbd>⌘ K</kbd>
+          </div>
+          <button
+            id="focus"
+            class="icon-btn"
+            data-icon="focus"
+            title="切换专注模式"
+            hidden
+          ></button>
+        </header>
+        <div class="scroll" id="scroll">
+          <section id="browse">
+            <div class="hero">
+              <div class="heading">
+                <h1 id="headingName"></h1>
+                <button id="prefs" data-icon="settings" title="管理知识库">
+                  管理
+                </button>
+                <button
+                  id="parseShortcut"
+                  title="文档解析策略"
+                  data-icon="scan"
+                >
+                  <span id="parseLabel"></span>
+                </button>
+              </div>
+              <p id="description"></p>
+              <div class="actions">
+                <button
+                  id="new"
+                  class="border"
+                  data-icon="plus"
+                  aria-haspopup="true"
+                >
+                  新建<span data-icon="down"></span>
+                </button>
+                <button id="upload" class="primary" data-icon="up">
+                  上传文件
+                </button>
+              </div>
+            </div>
+            <nav class="toolbar">
+              <div id="filters">
+                <button data-filter="">全部<span id="total"></span></button>
+                <button data-filter="document">
+                  文档<span id="docs"></span>
+                </button>
+                <button data-filter="wiki">Wiki<span id="pages"></span></button>
+              </div>
+              <div class="spacer"></div>
+              <button id="order" title="排序" data-icon="sort">
+                <span>最近更新</span>
+              </button>
+              <div class="switch">
+                <button
+                  id="rows"
+                  class="icon-btn"
+                  title="列表视图"
+                  data-icon="list"
+                ></button
+                ><button
+                  id="cards"
+                  class="icon-btn"
+                  title="网格视图"
+                  data-icon="grid"
+                ></button>
+              </div>
+            </nav>
+            <div id="scopeBar" hidden>
+              <button id="clearTag" hidden></button>
+              <button id="pendingWiki" hidden></button>
+            </div>
+            <p id="searchWarning" role="status" hidden></p>
+            <div id="listing">
+              <div class="columns">
+                <span>名称</span><span>标签</span><span>大小</span
+                ><span>更新时间</span>
+              </div>
+              <div id="list"></div>
+              <div id="empty" hidden>
+                <svg class="illustration"><use href="#folder" /></svg>
+                <h2 id="emptyTitle"></h2>
+                <p id="emptyHint"></p>
+                <button class="border" id="emptyAction"></button>
+              </div>
+              <nav id="pagination">
+                <span id="range"></span>
+                <div class="spacer"></div>
+                <button
+                  id="prev"
+                  title="上一页"
+                  class="icon-btn"
+                  data-icon="back"
+                ></button>
+                <button
+                  id="next"
+                  title="下一页"
+                  class="icon-btn"
+                  data-icon="forward"
+                ></button>
+              </nav>
+            </div>
+          </section>
+          <section id="detail" hidden>
+            <nav class="bar">
+              <button id="back" data-icon="back">返回列表</button>
+              <div class="spacer"></div>
+              <button
+                id="history"
+                class="icon-btn"
+                data-icon="history"
+                title="历史版本"
+              ></button>
+              <button
+                id="download"
+                class="icon-btn"
+                data-icon="download"
+                title="下载文件"
+              ></button>
+              <button
+                id="more"
+                class="icon-btn"
+                data-icon="dots"
+                title="更多操作"
+              ></button>
+              <button class="primary" id="edit" data-icon="edit">编辑</button>
+              <button id="cancel">取消</button>
+              <button
+                class="primary"
+                id="save"
+                data-icon="save"
+                title="保存版本 (⌘S / Ctrl+S)"
+              >
+                保存版本
+              </button>
+            </nav>
+            <article>
+              <div id="reader">
+                <h1 id="readTitle"></h1>
+                <div id="meta"></div>
+                <div id="citation" hidden></div>
+                <div id="contents"></div>
+              </div>
+              <div id="editor" hidden>
+                <input
+                  id="title"
+                  placeholder="无标题文档"
+                  maxlength="255"
+                  aria-label="标题"
+                />
+                <p id="repairNotice" hidden>
+                  原文已更新。请核对下方来源与正文，再保存新版本。取消会保留原来的引用。
+                </p>
+                <div class="tagrow">
+                  <span data-icon="tag"></span
+                  ><input
+                    id="tags"
+                    placeholder="标签用逗号分隔"
+                    aria-label="标签"
+                  />
+                  <select id="tagMode" aria-label="标签模式">
+                    <option value="auto">自动提取</option>
+                    <option value="manual">手动维护</option>
+                  </select>
+                </div>
+                <p id="tagSourceNotice" hidden></p>
+                <p id="sourceNotice" hidden>
+                  这里可校对检索文本。原件与版式预览保持不变，替换原件请使用「上传新版本」。
+                </p>
+                <div class="tools">
+                  <button data-mark="## " title="二级标题">H₂</button
+                  ><button data-mark="**" title="加粗"><b>B</b></button
+                  ><button data-mark="*" title="斜体"><i>I</i></button
+                  ><button data-mark="- " data-icon="list" title="列表"></button
+                  ><button data-mark="> " title="引用">❞</button
+                  ><button data-mark="`" title="行内代码">&lt;/&gt;</button>
+                  <div class="spacer"></div>
+                  <small id="count"></small>
+                </div>
+                <textarea
+                  id="body"
+                  placeholder="开始写作，或粘贴原文…"
+                  aria-label="正文"
+                ></textarea>
+                <small id="state" aria-live="polite"></small>
+              </div>
+              <pre id="disputes"></pre>
+              <details id="relations">
+                <summary>来源与关联</summary>
+                <div id="related"></div>
+                <div id="bindings">
+                  <div id="sourceFields">
+                    <label
+                      >引用原文<select id="addsource">
+                        <option>从可读原文添加引用…</option>
+                      </select></label
+                    >
+                  </div>
+                  <label
+                    >关联资料<select id="addlink">
+                      <option>从当前库添加关联…</option>
+                    </select></label
+                  >
+                  <details>
+                    <summary>编辑引用 ID</summary>
+                    <label id="sourceId"
+                      >原文版本 ID<input id="sources" /></label
+                    ><label>关联资料 ID<input id="links" /></label
+                    ><small>用逗号分隔多个 ID。跨库引用需先配置依赖。</small>
+                  </details>
+                  <button id="synthesize" class="border">
+                    从所选原文生成 Wiki
+                  </button>
+                </div>
+              </details>
+              <details id="metadata">
+                <summary>版本与来源信息</summary>
+                <small id="revision"></small>
+              </details>
+            </article>
+          </section>
+        </div>
+      </section>
+      <div id="drop" hidden><span data-icon="up"></span>松开以上传文件</div>
+      <dialog id="panel" aria-labelledby="heading">
+        <nav class="modalHead">
+          <button
+            id="returnParse"
+            class="icon-btn"
+            data-icon="back"
+            aria-label="返回文档解析策略"
+            title="返回文档解析策略"
+            hidden
+          ></button>
+          <h2 id="heading"></h2>
+          <button
+            id="close"
+            class="icon-btn"
+            data-icon="close"
+            title="关闭"
+          ></button>
+        </nav>
+        <div id="panelBody">
+          <section id="connections">
+            <nav id="serviceTabs" aria-label="系统设置分类">
+              <button data-kind="overview" data-icon="grid">运行概览</button>
+              <button data-kind="s3" data-icon="storage">S3 存储</button>
+              <button data-kind="ocr" data-icon="scan">文档解析</button>
+              <button data-kind="generator" data-icon="chat">LLM</button>
+              <button data-kind="embedder" data-icon="nodes">Embedding</button>
+            </nav>
+            <div class="serviceContent">
+              <h3 id="serviceTitle"></h3>
+              <div id="serviceOverview"></div>
+              <section id="localEngine">
+                <div class="engineRow">
+                  <div class="engineBadge" data-icon="scan"></div>
+                  <div><b>RapidOCR</b><small id="rapidStatus"></small></div>
+                  <button type="button" class="border" id="rapidTest">
+                    本机自检
+                  </button>
+                </div>
+                <small id="rapidResult" role="status"></small>
+              </section>
+              <form id="serviceForm" autocomplete="off">
+                <label id="servicePicker"
+                  ><span id="pickerTitle">模型连接</span
+                  ><select id="serviceList"></select
+                ></label>
+                <div class="servicePair" id="ocrInfo">
+                  <label
+                    >解析接口<select id="ocrEngine">
+                      <option value="mistral">Mistral OCR</option>
+                      <option value="paddle">PaddleOCR</option>
+                      <option value="paddle_vl">PaddleOCR-VL</option>
+                    </select></label
+                  >
+                  <label
+                    >认证方式<select id="ocrAuth">
+                      <option value="bearer">Bearer</option>
+                      <option value="token">Token</option>
+                      <option value="none">无需密钥</option>
+                    </select></label
+                  >
+                </div>
+                <div class="servicePair" id="modelInfo">
+                  <label
+                    >连接名称<input
+                      id="serviceName"
+                      maxlength="80"
+                      placeholder="如 本地知识助手"
+                  /></label>
+                  <label
+                    >模型 ID<input
+                      id="serviceModel"
+                      placeholder="服务商提供的模型名称"
+                  /></label>
+                </div>
+                <label
+                  >服务地址<input
+                    id="serviceEndpoint"
+                    type="url"
+                    required
+                    placeholder="https://api.example.com/v1"
+                /></label>
+                <div id="bucketInfo">
+                  <div class="servicePair">
+                    <label
+                      >存储桶<input
+                        id="serviceBucket"
+                        placeholder="shiorium" /></label
+                    ><label>区域<input id="serviceRegion" /></label>
+                  </div>
+                  <label>Access Key ID<input id="serviceAccess" /></label>
+                </div>
+                <label id="dimensionInfo"
+                  >向量维度<input
+                    id="serviceDims"
+                    type="number"
+                    min="1"
+                    max="16000"
+                    placeholder="与模型输出一致"
+                /></label>
+                <label
+                  ><span id="secretTitle"></span
+                  ><input
+                    type="password"
+                    id="serviceSecret"
+                    autocomplete="new-password"
+                /></label>
+                <label id="mirrorInfo"
+                  ><input type="checkbox" id="serviceEnabled" /> 启用 S3
+                  同步与优先下载</label
+                >
+                <p id="serviceHelp"></p>
+                <div class="serviceActions">
+                  <div id="serviceResult" role="status"></div>
+                  <nav class="foot">
+                    <button type="button" class="border" id="probe">
+                      测试连接</button
+                    ><button class="danger" type="button" id="removeService">
+                      移除连接</button
+                    ><button class="primary" id="persist">保存配置</button>
+                  </nav>
+                </div>
+              </form>
+            </div>
+          </section>
+          <div id="versions"></div>
+          <form id="libraryForm">
+            <label
+              >知识库名称<input
+                required
+                id="libraryName"
+                placeholder="例如 产品设计"
+                maxlength="100"
+            /></label>
+            <label
+              >简介 <small>选填</small
+              ><textarea
+                id="libraryDescription"
+                placeholder="这个知识库用于存放哪些资料？"
+                maxlength="500"
+              ></textarea>
+            </label>
+            <nav class="foot">
+              <button
+                type="button"
+                class="danger"
+                id="deleteKB"
+                data-icon="trash"
+              >
+                删除知识库
+              </button>
+              <div class="spacer"></div>
+              <button id="librarySubmit" class="primary">创建知识库</button>
+            </nav>
+          </form>
+          <section id="parseSettings">
+            <div class="scopeLine" data-icon="book">
+              <span id="parseScope"></span>
+            </div>
+            <div class="modeList" role="radiogroup" aria-label="解析策略">
+              <label
+                ><input type="radio" name="parseMode" value="native" /><span
+                  >仅原生解析<small>读取文件文字层，跳过 OCR。</small></span
+                ></label
+              >
+              <label
+                ><input type="radio" name="parseMode" value="auto" /><span
+                  >自动增强<small
+                    >缺少文字层时使用
+                    RapidOCR。识别置信度低时可调用增强服务。</small
+                  ></span
+                ></label
+              >
+              <label
+                ><input type="radio" name="parseMode" value="priority" /><span
+                  >增强优先<small
+                    >仅将无文字层的页面交给增强服务，失败时尝试本机识别。</small
+                  ></span
+                ></label
+              >
+              <label
+                ><input type="radio" name="parseMode" value="force" /><span
+                  >强制识别<small
+                    >重新识别每一页，即使页面已有文字层。</small
+                  ></span
+                ></label
+              >
+            </div>
+            <div id="parseOptions">
+              <div class="parseLine">
+                <label for="parseService">增强服务</label
+                ><button id="setupParser" type="button">
+                  管理服务<span data-icon="right"></span>
+                </button>
+              </div>
+              <select id="parseService"></select>
+              <label id="ocrConsentRow"
+                ><input type="checkbox" id="ocrConsent" /><span
+                  id="ocrConsentText"
+                ></span
+              ></label>
+            </div>
+            <p id="parseHint"></p>
+            <nav class="foot">
+              <button id="cancelParse" class="border">取消</button
+              ><button id="saveParse" class="primary">保存策略</button>
+            </nav>
+          </section>
+          <div id="settings">
+            <p>
+              上传后自动提取标签。同库同标签的原文汇入一个
+              Wiki。选择生成模型后会将相关原文节选发送给该模型。
+            </p>
+            <label
+              >自动整理策略<select id="policy">
+                <option value="semi">半自动</option>
+                <option value="auto">全自动</option>
+                <option value="review">人工审核</option>
+              </select></label
+            >
+            <label>生成模型<select id="generator"></select></label
+            ><label>向量模型<select id="embedder"></select></label>
+            <p id="bindingNotice" role="status" class="danger"></p>
+            <p>允许引用的知识库</p>
+            <div id="deps"></div>
+            <nav class="foot">
+              <button id="rebuild" class="border">重建标签 Wiki</button
+              ><button class="primary" id="configure">保存设置</button>
+            </nav>
+          </div>
+          <section id="topicPanel">
+            <input
+              type="search"
+              id="topicQuery"
+              placeholder="查找标签或知识库"
+              aria-label="查找标签或知识库"
+            />
+            <p id="topicStats"></p>
+            <div id="topicList"></div>
+          </section>
+          <section id="reportPanel">
+            <label>对比原文<select id="conflictDoc"></select></label>
+            <label
+              >冲突说明<textarea
+                id="conflictReason"
+                placeholder="两份原文的哪些结论不一致？"
+              ></textarea>
+            </label>
+            <nav class="foot">
+              <button class="primary" id="submitConflict">报告冲突</button>
+            </nav>
+          </section>
+          <div id="reviews">
+            <nav>
+              <select aria-label="审核知识库" id="auditKB"></select
+              ><button class="border" id="refresh">刷新</button>
+            </nav>
+            <nav id="reviewTabs" aria-label="审核分类">
+              <button data-group="work">待处理</button
+              ><button data-group="queued">排队中</button>
+              <button data-group="repair">待核对</button
+              ><button data-group="conflict">冲突</button>
+            </nav>
+            <div id="queue"></div>
+          </div>
+          <div id="bin">
+            <h3>已删除的知识库</h3>
+            <div id="binLibraries"></div>
+            <h3>已删除的资料</h3>
+            <select id="trashKB" aria-label="回收站知识库"></select>
+            <div id="binItems"></div>
+          </div>
+          <div id="confirmDelete">
+            <p id="warning"></p>
+            <nav class="foot">
+              <div class="spacer"></div>
+              <button id="keep" class="border">取消</button
+              ><button id="confirm" class="destructive">移入回收站</button>
+            </nav>
+          </div>
+          <div id="chooseLibrary">
+            <label>保存至<select id="destinationChoice"></select></label
+            ><button id="useLibrary" class="primary">继续</button>
+          </div>
+          <div id="replaceVersion">
+            <p id="replaceHint"></p>
+            <div class="uploadPlan" data-icon="scan">
+              <span id="replacePlan"></span>
+            </div>
+            <button class="dropzone" id="pickRevision">
+              <span data-icon="up"></span><b id="revisionName"></b>
+              <small id="revisionFormats"></small>
+            </button>
+            <input id="revisionFile" type="file" hidden />
+            <small>引用旧版本的 Wiki 将暂停显示。</small>
+            <nav class="foot">
+              <div class="spacer"></div>
+              <button id="replaceCommit" class="primary" disabled>
+                上传新版本
+              </button>
+            </nav>
+          </div>
+          <div id="uploads">
+            <label>目标知识库<select id="destination"></select></label>
+            <div class="uploadPlan" data-icon="scan">
+              <span id="uploadPlan"></span>
+            </div>
+            <label
+              >统一标签（选填）<input
+                id="batchTags"
+                placeholder="例如 采购，审批"
+            /></label>
+            <small
+              >留空时逐份自动提取。填写后整批使用这些手动标签，用逗号分隔。</small
+            >
+            <button class="dropzone" id="pick">
+              <span data-icon="up"></span><b>选择文件或拖放到这里</b
+              ><small
+                >PDF、Word、Excel、PowerPoint、图片<br />Markdown、TXT、CSV、JSON
+                等，可多选</small
+              >
+            </button>
+            <input
+              id="file"
+              type="file"
+              multiple
+              accept=".pdf,.doc,.docx,.rtf,.odt,.xls,.xlsx,.ods,.ppt,.pptx,.odp,.png,.jpg,.jpeg,.webp,.md,.markdown,.txt,.csv,.json"
+              hidden
+            />
+            <div id="pending"></div>
+            <nav class="foot">
+              <small id="progress"></small>
+              <div class="spacer"></div>
+              <button id="commitUpload" class="primary" disabled>
+                开始上传
+              </button>
+            </nav>
+          </div>
+        </div>
+      </dialog>
+    </main>
+    <div id="popup" hidden></div>
+  </body>
+</html>

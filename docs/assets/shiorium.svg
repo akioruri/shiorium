@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <title>Shiorium</title>
+  <rect width="64" height="64" rx="16" fill="#485BE8"/>
+  <path fill="#fff" d="M12 18Q12 16 14 16Q23 16 30 21V49Q23 44 14 44Q12 44 12 42Z
+    M34 21Q37 19 40 18V32L44 29L48 32V16H50Q52 16 52 18V42Q52 44 50 44Q41 44 34 49Z"/>
+</svg>

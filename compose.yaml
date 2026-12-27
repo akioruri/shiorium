@@ -1,0 +1,33 @@
+services:
+  app:
+    image: ${SHIORIUM_IMAGE:-shiorium:local}
+    build:
+      context: .
+      args:
+        INSTALL_OCR: "${INSTALL_OCR:-1}"
+        BUILD_JOBS: "${BUILD_JOBS:-2}"
+    init: true
+    restart: unless-stopped
+    stop_signal: SIGINT
+    ports:
+      - "127.0.0.1:8787:8080"
+    environment:
+      SHIORIUM_DATABASE_URL: ${SHIORIUM_DATABASE_URL:?set SHIORIUM_DATABASE_URL in nas.env}
+      SHIORIUM_LOGIN_KEY: "${SHIORIUM_LOGIN_KEY:-}"
+      SHIORIUM_ORIGIN: "${SHIORIUM_ORIGIN:-}"
+      SHIORIUM_ISSUER: "${SHIORIUM_ISSUER:-}"
+      SHIORIUM_WEB_CLIENT_ID: "${SHIORIUM_WEB_CLIENT_ID:-}"
+      SHIORIUM_LOGTO_OWNER_ID: "${SHIORIUM_LOGTO_OWNER_ID:-}"
+      SHIORIUM_SETTINGS_KEY: ${SHIORIUM_SETTINGS_KEY:?run sh deploy/setup.sh}
+      SHIORIUM_UPLOAD_MIB: "${SHIORIUM_UPLOAD_MIB:-256}"
+      SHIORIUM_EDITOR_MIB: "${SHIORIUM_EDITOR_MIB:-16}"
+      SHIORIUM_TEXT_MIB: "${SHIORIUM_TEXT_MIB:-32}"
+      SHIORIUM_ARCHIVE_MIB: "${SHIORIUM_ARCHIVE_MIB:-512}"
+      SHIORIUM_MAX_PAGES: "${SHIORIUM_MAX_PAGES:-500}"
+      SHIORIUM_TEMP_MIB: "${SHIORIUM_TEMP_MIB:-1024}"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "--max-time", "4", "http://127.0.0.1:8080/readyz"]
+      interval: 30s
+      timeout: 5s
+      retries: 4
+      start_period: 40s

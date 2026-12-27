@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <title>Shiorium · Fold</title>
+  <rect width="64" height="64" rx="16" fill="#F4EDE0"/>
+  <path fill="#263A38" d="M15 16Q15 12 19 12H34V23Q34 28 39 28H49V48Q49 52 45 52H19Q15 52 15 48Z"/>
+  <path fill="#DD633C" d="M38 12L50 24H40Q38 24 38 22Z"/>
+  <path stroke="#F4EDE0" stroke-width="4" stroke-linecap="round" d="M24 34H40M24 42H33"/>
+</svg>

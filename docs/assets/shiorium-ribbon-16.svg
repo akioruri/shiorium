@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <title>Shiorium</title>
+  <rect width="64" height="64" rx="16" fill="#5349D8"/>
+  <path fill="#fff" fill-rule="evenodd" d="
+    M20 12H44Q48 12 48 16V50
+    C48 52.6 46 53.7 43.8 52.2
+    L33.6 45.4Q32 44.3 30.4 45.4L20.2 52.2
+    C18 53.7 16 52.6 16 50V16Q16 12 20 12Z
+    M32 16Q34.5 25.5 44 28Q34.5 30.5 32 40
+    Q29.5 30.5 20 28Q29.5 25.5 32 16Z"/>
+</svg>

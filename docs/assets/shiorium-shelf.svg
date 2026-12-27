@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <title>Shiorium · Shelf</title>
+  <rect width="64" height="64" rx="16" fill="#27377C"/>
+  <rect x="12" y="18" width="9" height="31" rx="2" fill="#BAC9FF"/>
+  <rect x="24" y="12" width="9" height="37" rx="2" fill="white"/>
+  <path fill="#FFB77B" d="M36 21Q35 19 37 18L42 17Q44 16 45 18L53 45Q54 47 52 48L47 49Q45 50 44 48Z"/>
+</svg>

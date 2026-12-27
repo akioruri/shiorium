@@ -1,0 +1,15 @@
+**
+!Cargo.toml
+!Cargo.lock
+!src/
+!src/**
+!migrations/
+!migrations/*.sql
+!fixtures/
+!fixtures/*.md
+!scripts/
+!scripts/extract_files.py
+!scripts/install-ocr.py
+!scripts/requirements-files.txt
+!deploy/
+!deploy/entrypoint.sh

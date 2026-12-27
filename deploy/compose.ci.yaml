@@ -1,0 +1,22 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: shiorium
+      POSTGRES_DB: shiorium
+      POSTGRES_PASSWORD: ${NAS_DB_PASSWORD:?run sh deploy/setup.sh}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "shiorium", "-d", "shiorium"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  app:
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres:

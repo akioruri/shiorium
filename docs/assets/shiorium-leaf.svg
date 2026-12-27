@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <title>Shiorium · Leaf</title>
+  <rect width="64" height="64" rx="16" fill="#DDECE1"/>
+  <path fill="#195546" d="M14 39Q14 14 50 12Q52 50 21 49L41 24L14 46Z"/>
+  <path stroke="#195546" stroke-width="4" stroke-linecap="round" d="M13 52L17 48"/>
+</svg>

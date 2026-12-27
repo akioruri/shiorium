@@ -1,0 +1,22 @@
+{
+  "name": "shiorium-ui",
+  "version": "0.1.0",
+  "scripts": {
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "build": "npm run check && vite build",
+    "dev": "vite build --watch"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@lucide/svelte": "^1.91.0",
+    "svelte": "^5.61.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tsconfig/svelte": "^5.0.9",
+    "svelte-check": "^4.8.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.3"
+  }
+}

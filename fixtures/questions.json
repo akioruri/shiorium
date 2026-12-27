@@ -1,0 +1,6 @@
+[
+  {"query":"ITEM_CODE 字段是做什么的","document":"fields.md","section":"物料字段定义"},
+  {"query":"ITEM_CODE_EXT","document":"fields.md","section":"外部系统字段"},
+  {"query":"如何启用审批通知","document":"configuration.md","section":"审批流程"},
+  {"query":"项目采购审批限额","document":"planning-v1.md","section":"审批流程"}
+]

@@ -1,0 +1,7 @@
+{
+  "versions": {"planning": 1, "configuration": 1},
+  "users": {
+    "alice": {"read": ["planning"]},
+    "bob": {"read": ["configuration"]}
+  }
+}

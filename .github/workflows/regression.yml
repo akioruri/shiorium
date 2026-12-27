@@ -1,0 +1,60 @@
+name: Offline regression
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  personal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: shiorium_ci
+          POSTGRES_PASSWORD: ci-disposable
+          POSTGRES_DB: postgres
+        ports:
+          - "127.0.0.1:55488:5432"
+        options: >-
+          --health-cmd "pg_isready -U shiorium_ci -d postgres"
+          --health-interval 5s --health-timeout 4s --health-retries 30
+    env:
+      PGUSER: shiorium_ci
+      PGPASSWORD: ci-disposable
+      SHIORIUM_REGRESSION_PGPORT: "55488"
+      SHIORIUM_TEST_CJK_FONT: /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prepare Rust, PostgreSQL client and document tools
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy
+          rustup default stable
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends postgresql-client-16 libreoffice-writer libreoffice-calc libreoffice-impress fonts-noto-cjk fonts-dejavu-core fonts-liberation
+          python -m pip install -r scripts/requirements-files.txt python-docx python-pptx reportlab
+          python scripts/install-ocr.py
+      - name: Prepare lab frontend and browser
+        run: |
+          npm --prefix frontend ci
+          npm install --prefix "$RUNNER_TEMP/browser" --no-audit --no-fund playwright@1.62.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium --only-shell
+          echo "NODE_PATH=$RUNNER_TEMP/browser/node_modules" >> "$GITHUB_ENV"
+      - name: Test Rust, Web, MCP, OCR, model failures, recovery and lab
+        run: bash scripts/regression.sh

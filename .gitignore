@@ -1,0 +1,17 @@
+/target/
+/.venv/
+__pycache__/
+.env
+.env.*
+!.env.example
+/private/
+/data/
+*.pem
+*.key
+.DS_Store
+
+/frontend/node_modules/
+/frontend/dist/
+
+/nas.env
+/nas.env.*
